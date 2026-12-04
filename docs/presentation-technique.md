@@ -206,8 +206,9 @@ Avec le mode LLM, seules les deux chaînes de notes sont sérialisées dans le p
 Non. L'adaptateur LLM, le traitement JSON et les règles fonctionnent, mais il manque notamment validation sur des données métier indépendantes, retries et rate limiting, notification réelle, persistance, observabilité, contrôle des coûts et revue sécurité/confidentialité. Ces intégrations ne sont pas prétendues présentes dans [`pipeline.py`](../qima_quality/pipeline.py).
 
 **48. Quelle amélioration feriez-vous en premier ?**
-Je clarifierais avec QIMA la définition d'une unité défectueuse, les catégories majeures/mineures et la règle de somme. Ensuite je constituerais un jeu de validation annoté indépendamment, puis mesurerais l'exactitude du LLM et le taux de revue humaine pour choisir le seuil de confiance. Cela évite d'optimiser une métrique sur des hypothèses non validées. Les points d'extension sont `classify_defects()` et `_calculate_metrics()` dans [`pipeline.py`](../qima_quality/pipeline.py).
+Je clarifierais avec QIMA la définition d'une unité défectueuse, les catégories majeures/mineures et la règle de somme. POUR L INSTANT C EST QUOI LES DEFINITIONS EXACTES DE TOUT Ensuite je constituerais un jeu de validation annoté indépendamment, puis mesurerais l'exactitude du LLM et le taux de revue humaine pour choisir le seuil de confiance. Cela évite d'optimiser une métrique sur des hypothèses non validées. Les points d'extension sont `classify_defects()` et `_calculate_metrics()` dans [`pipeline.py`](../qima_quality/pipeline.py).
 
 ## Formule à utiliser si une réponse dépasse le périmètre du code
 
 « Ce n'est pas implémenté ou validé dans cette version. Le code actuel fait [comportement précis et fichier/fonction]. Pour le mettre en production, je vérifierais [hypothèse métier ou contrainte] et j'ajouterais [test ou intégration] avant de le présenter comme garanti. »
+JE VEUX QUE TU ME DONNES DES TESTS FAISANT APPEL AU LLM QUI FONCTIONNENT 
