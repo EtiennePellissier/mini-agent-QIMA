@@ -157,7 +157,7 @@ La CLI utilise `QIMA_STAKEHOLDER_EMAIL`, avec `quality-team@example.com` comme v
 Une erreur réseau ou de réponse invalide est convertie en `ExtractionError`. `run_pipeline()` l'enregistre, met le rapport en revue humaine, notifie en simulation, puis continue avec le rapport suivant. À la fin, la CLI retourne le code 1 si `errors` n'est pas vide. Voir `OpenAICompatibleExtractor.extract()`, `run_pipeline()` et `main()` dans les liens [`pipeline.py`](../qima_quality/pipeline.py) et [`cli.py`](../qima_quality/cli.py). C EST QUOI LA CLI, JE NE COMPRENDS PAS CE PASSAGE 
 
 **33. Le programme réessaie-t-il une requête échouée ?**
-Non. Il n'y a pas de retry, de backoff ou de traitement particulier des limites de débit. Une intégration de production devrait distinguer erreurs temporaires et permanentes et borner les nouvelles tentatives. Voir le bloc de gestion d'erreur dans `OpenAICompatibleExtractor.extract()` dans [`pipeline.py`](../qima_quality/pipeline.py).
+Non. Il n'y a pas de retry, de backoff ou de traitement particulier des limites de débit. Une intégration de production devrait distinguer erreurs temporaires et permanentes et borner les nouvelles tentatives. Voir le bloc de gestion d'erreur dans `OpenAICompatibleExtractor.extract()` dans [`pipeline.py`](../qima_quality/pipeline.py). POURQUOI ON LE FAIT PAS ?
 
 **34. Que signifient les codes de sortie ?**
 `main()` retourne 0 si le pipeline s'achève sans erreur de rapport, 1 si des rapports ont généré des erreurs enregistrées, et 2 pour une erreur de configuration ou de lancement interceptée dans la CLI, comme l'absence de clé. Voir [`main()` dans cli.py](../qima_quality/cli.py).
