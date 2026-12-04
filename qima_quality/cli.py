@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--stakeholder",
-        default=os.getenv("qima email", "clementine.meyer@qima.com"),
+        default=os.getenv("QIMA_STAKEHOLDER_EMAIL", "quality-team@example.com"),
     )
     args = parser.parse_args(argv)
 

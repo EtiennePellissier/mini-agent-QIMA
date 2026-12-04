@@ -32,6 +32,18 @@ Seuls les deux champs de notes d'audit sont transmis au fournisseur. Le lancemen
 
 Le destinataire est un placeholder configurable, et `send_email()` imprime le courriel simulé dans la sortie d'erreur : aucun courriel réel n'est envoyé.
 
+### Test d'intégration qui appelle réellement le LLM
+
+Le test ci-dessous envoie des notes synthétiques (aucune donnée QIMA ou rapport fourni) au fournisseur configuré. Il peut générer des frais. Il est désactivé par défaut ; il faut l'activer volontairement et utiliser une clé que tu es autorisé à employer :
+
+```bash
+export OPENAI_API_KEY="..."
+export RUN_LLM_INTEGRATION_TESTS=1
+python -m unittest discover -s tests -p "test_llm_integration.py" -v
+```
+
+Le test échoue si le fournisseur n'est pas joignable ou si les comptes extraits sont incorrects. Sans la variable `RUN_LLM_INTEGRATION_TESTS=1` et une clé, il est marqué « skipped » et aucun appel réseau n'est effectué. La clé doit venir d'un compte dont tu as l'autorisation ; ne demande pas ni n'utilise une clé QIMA sans accord explicite. L'environnement d'évaluation n'a pas exécuté ce test avec un vrai fournisseur.
+
 ## Règles métier
 
 Une alerte est déclenchée si **au moins une** de ces conditions est vraie :
@@ -81,6 +93,7 @@ Le fichier d'annotations doit avoir la forme :
 - `data/inspection_reports/` : rapports fournis ;
 - `data/golden_labels.json` : annotations de référence du corpus d'exemple ;
 - `tests/` : tests unitaires des formulations, seuils et du traitement complet ;
+- `tests/test_llm_integration.py` : test réel facultatif du fournisseur LLM, activé par variables d'environnement ;
 - `docs/presentation-technique.md` : présentation orale de cinq minutes et réponses détaillées aux questions techniques.
 
 ## Explication pour la présentation

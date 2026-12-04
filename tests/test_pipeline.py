@@ -20,7 +20,13 @@ class CliTests(unittest.TestCase):
 
         fake_result = {"reports": [], "errors": [], "metrics": {}}
         with (
-            patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"}),
+            patch.dict(
+                "os.environ",
+                {
+                    "OPENAI_API_KEY": "test-key",
+                    "QIMA_STAKEHOLDER_EMAIL": "quality-test@example.com",
+                },
+            ),
             patch.object(cli, "OpenAICompatibleExtractor") as extractor_class,
             patch.object(cli, "run_pipeline", return_value=fake_result) as run_pipeline,
             patch("sys.stdout"),
@@ -33,6 +39,10 @@ class CliTests(unittest.TestCase):
             "test-key",
         )
         self.assertIs(run_pipeline.call_args.args[1], extractor_class.return_value)
+        self.assertEqual(
+            run_pipeline.call_args.args[2],
+            "quality-test@example.com",
+        )
 
 
 class ParseCountTests(unittest.TestCase):
