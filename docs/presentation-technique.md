@@ -70,7 +70,7 @@ Python exécute [`qima_quality/__main__.py`](../qima_quality/__main__.py), qui i
 `main()` a `default="openai"` pour `--provider`. Il construit donc `OpenAICompatibleExtractor`. Le mode local n'est utilisé que si l'utilisateur passe explicitement `--provider mock`. Voir [`cli.py`](../qima_quality/cli.py). CA SERT A QUOI DE PASSER EN LOCAL ?
 
 **6. Que se passe-t-il sans clé API ?**
-Le constructeur de `OpenAICompatibleExtractor` lève une `ValueError` si la clé est vide. `main()` l'affiche sur la sortie d'erreur et retourne le code 2. Il n'y a ni appel réseau, ni fallback silencieux vers le mock. Voir `OpenAICompatibleExtractor.__init__()` dans [`pipeline.py`](../qima_quality/pipeline.py) et le `try/except` dans [`cli.py`](../qima_quality/cli.py).
+Le constructeur de `OpenAICompatibleExtractor` lève une `ValueError` si la clé est vide. `main()` l'affiche sur la sortie d'erreur et retourne le code 2. Il n'y a ni appel réseau, ni fallback silencieux vers le mock. Voir `OpenAICompatibleExtractor.__init__()` dans [`pipeline.py`](../qima_quality/pipeline.py) et le `try/except` dans [`cli.py`](../qima_quality/cli.py). C EST QIMA QUI EST CENSE PASSER UNE CLE API ?
 
 **7. Comment démarrer le vrai mode LLM ?**
 Définir `OPENAI_API_KEY`, éventuellement `OPENAI_MODEL` et `OPENAI_BASE_URL`, puis lancer `python -m qima_quality`. Ces mêmes instructions se trouvent dans le [`README.md`](../README.md). L'appel peut être facturé par le fournisseur.
