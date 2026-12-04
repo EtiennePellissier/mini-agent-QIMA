@@ -6,7 +6,7 @@ Cette fiche est basée sur le code actuel. Les liens pointent vers les fichiers 
 
 ### 0:00–0:40 — Problème et objectif
 
-« Le mini-projet traite des rapports JSON de contrôle de fabrication. Les rapports contiennent le volume produit et deux notes d'audit libres, l'une pour les défauts majeurs, l'autre pour les mineurs DANS QUEL DOC EXACTEMENT. Le but est d'extraire un compte depuis chaque note, de calculer trois taux et d'alerter quand un seuil est dépassé. Le point important est que le programme ne décide pas lui-même si un défaut est majeur ou mineur : le rapport a déjà séparé les deux notes dans deux champs différents. »
+« Le mini-projet traite des rapports JSON de contrôle de fabrication. Les rapports contiennent le volume produit et deux notes d'audit libres, l'une pour les défauts majeurs, l'autre pour les mineurs DANS QUEL DOC EXACTEMENT. Le but est d'extraire un compte depuis chaque note, de calculer trois taux et d'alerter quand un seuil est dépassé COMMENT ONT ETE CHOISI LES TAUX EXACTEMENT. Le point important est que le programme ne décide pas lui-même si un défaut est majeur ou mineur : le rapport a déjà séparé les deux notes dans deux champs différents. »
 
 Code : [`NOTE_FIELDS`, `_load_report()` et `run_pipeline()` dans pipeline.py](../qima_quality/pipeline.py).
 
