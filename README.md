@@ -97,7 +97,8 @@ Le fichier d'annotations doit avoir la forme :
 - `tests/` : tests unitaires des formulations, seuils et du traitement complet ;
 - `tests/test_openai_extractor.py` : tests hors ligne de l'adaptateur API avec réponses simulées ;
 - `tests/test_llm_integration.py` : test réel facultatif du fournisseur LLM, activé par variables d'environnement ;
-- `docs/presentation-technique.md` : présentation orale de cinq minutes et réponses détaillées aux questions techniques.
+- `docs/presentation-technique.md` : présentation orale de cinq minutes et réponses détaillées aux questions techniques ;
+- `docs/preuves-criteres-evaluation.md` : document complémentaire avec les preuves reliées à chaque critère d'évaluation.
 
 ## Explication pour la présentation
 
