@@ -1,1 +1,86 @@
-# mini-agent-QIMA
+# Mini-projet QIMA — pipeline de contrôle qualité
+
+Ce projet lit les rapports JSON de `data/inspection_reports/`, extrait les défauts des notes d'audit, applique les seuils qualité et simule l'envoi d'un courriel.
+
+## Démarrage rapide
+
+Prérequis : Python 3.10 ou plus récent. Aucune dépendance externe n'est nécessaire.
+
+```bash
+python -m qima_quality
+python -m unittest discover -s tests -v
+```
+
+Le mode par défaut (`mock`) ne fait aucun appel réseau. Il utilise un extracteur local simple pour rendre la démonstration reproductible. Il reconnaît les formulations courantes et les exemples du corpus, mais ce n'est pas un modèle de langage et il ne remplace pas l'intégration LLM sur du texte inédit. Une note ambiguë déclenche une notification de revue humaine plutôt qu'une décision automatique.
+
+## Utiliser un LLM
+
+L'adaptateur compatible avec l'API Chat Completions n'est activé que si on le demande explicitement. Les variables de configuration sont :
+
+```bash
+export OPENAI_API_KEY="..."
+export OPENAI_MODEL="gpt-4o-mini" # facultatif
+export OPENAI_BASE_URL="https://api.openai.com/v1/chat/completions" # facultatif
+export QIMA_STAKEHOLDER_EMAIL="quality-team@example.com" # facultatif
+python -m qima_quality --provider openai
+```
+
+Seuls les deux champs de notes d'audit sont transmis au fournisseur. Choisir `--provider openai` entraîne un appel réseau et peut occasionner des frais selon le fournisseur. Les clés API ne doivent pas être inscrites dans le code ou commitées.
+
+Le destinataire est un placeholder configurable, et `send_email()` imprime le courriel simulé dans la sortie d'erreur : aucun courriel réel n'est envoyé.
+
+## Règles métier
+
+Une alerte est déclenchée si **au moins une** de ces conditions est vraie :
+
+- défauts majeurs / produits fabriqués **> 1 %** ;
+- défauts mineurs / produits fabriqués **> 3 %** ;
+- (défauts majeurs + mineurs) / produits fabriqués **> 3,5 %**.
+
+Les comparaisons sont strictes : une valeur exactement égale au seuil ne déclenche pas d'alerte. Si le nombre est manquant ou peu fiable, le rapport est envoyé en revue humaine.
+
+## Mesures du pipeline
+
+La sortie JSON présente :
+
+- **complétude d'extraction** : champs de défauts ayant un nombre extrait / champs attendus ;
+- **confiance moyenne** : confiance rapportée par l'extracteur pour les nombres obtenus (estimation du modèle, pas une probabilité calibrée) ;
+- **temps moyen et total** : durée de traitement des rapports ;
+- **exactitude d'extraction et de classification du benchmark**, lorsqu'un fichier d'annotations est fourni.
+
+`data/golden_labels.json` annote les 12 rapports fournis. Le score obtenu mesure uniquement la correspondance sur ce petit échantillon et ne prédit pas la performance sur des rapports futurs. Les taux de défauts figurant dans les décisions sont des mesures de production, pas des métriques de qualité du pipeline.
+
+Pour désactiver les annotations d'exemple ou fournir les vôtres :
+
+```bash
+python -m qima_quality --golden /chemin/vers/annotations.json
+python -m qima_quality --golden /chemin/inexistant.json
+```
+
+Le fichier d'annotations doit avoir la forme :
+
+```json
+{
+  "labels": {
+    "EU-BER-002": { "major_defects": 0, "minor_defects": 31 }
+  }
+}
+```
+
+## Organisation
+
+- `qima_quality/pipeline.py` : extracteurs, validation, règles métier, notifications et métriques ;
+- `qima_quality/cli.py` : options de lancement et configuration ;
+- `data/inspection_reports/` : rapports fournis ;
+- `data/golden_labels.json` : annotations de référence du corpus d'exemple ;
+- `tests/` : tests unitaires des formulations, seuils et du traitement complet.
+
+## Explication pour la présentation
+
+1. **Chargement** : chaque fichier est validé ; le pipeline récupère l'identifiant du site, le volume produit et les deux notes d'audit.
+2. **Extraction** : un extracteur remplit les comptes de défauts majeurs et mineurs. Le mode LLM renvoie aussi confiance et justification. Un compte incertain n'est jamais remplacé silencieusement par zéro.
+3. **Décision** : les pourcentages sont calculés à partir du volume produit, puis comparés individuellement aux trois seuils.
+4. **Action** : une alerte est simulée si un seuil est dépassé ; une revue humaine est simulée si le rapport ou son extraction n'est pas exploitable.
+5. **Évaluation** : les métriques jugent le comportement du pipeline (exhaustivité, confiance, latence, concordance avec des annotations), et non la qualité de fabrication.
+
+Sur les données fournies, le mode local extrait les 24 comptes annotés et déclenche une alerte pour `NA-CHI-021`, où 1 300 défauts mineurs sont rapportés sur 6 100 produits.

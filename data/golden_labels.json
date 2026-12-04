@@ -1,0 +1,53 @@
+{
+  "description": "Human-checked counts for the supplied sample only; not a production benchmark.",
+  "labels": {
+    "APAC-PN-021": {
+      "major_defects": 11,
+      "minor_defects": 0
+    },
+    "APAC-SGP-003": {
+      "major_defects": 0,
+      "minor_defects": 45
+    },
+    "APAC-TYO-011": {
+      "major_defects": 0,
+      "minor_defects": 18
+    },
+    "EU-AMS-019": {
+      "major_defects": 1,
+      "minor_defects": 12
+    },
+    "EU-BER-002": {
+      "major_defects": 0,
+      "minor_defects": 31
+    },
+    "EU-MAD-013": {
+      "major_defects": 0,
+      "minor_defects": 23
+    },
+    "EU-PL-005": {
+      "major_defects": 3,
+      "minor_defects": 100
+    },
+    "NA-ATL-017": {
+      "major_defects": 2,
+      "minor_defects": 0
+    },
+    "NA-AUS-009": {
+      "major_defects": 5,
+      "minor_defects": 6
+    },
+    "NA-CHI-021": {
+      "major_defects": 0,
+      "minor_defects": 1300
+    },
+    "NA-DEN-006": {
+      "major_defects": 7,
+      "minor_defects": 9
+    },
+    "NA-SEA-014": {
+      "major_defects": 0,
+      "minor_defects": 12
+    }
+  }
+}
