@@ -73,7 +73,7 @@ Python exécute [`qima_quality/__main__.py`](../qima_quality/__main__.py), qui i
 Le constructeur de `OpenAICompatibleExtractor` lève une `ValueError` si la clé est vide. `main()` l'affiche sur la sortie d'erreur et retourne le code 2. Il n'y a ni appel réseau, ni fallback silencieux vers le mock. Voir `OpenAICompatibleExtractor.__init__()` dans [`pipeline.py`](../qima_quality/pipeline.py) et le `try/except` dans [`cli.py`](../qima_quality/cli.py). C EST QIMA QUI EST CENSE PASSER UNE CLE API ?
 
 **7. Comment démarrer le vrai mode LLM ?**
-Définir `OPENAI_API_KEY`, éventuellement `OPENAI_MODEL` et `OPENAI_BASE_URL`, puis lancer `python -m qima_quality`. Ces mêmes instructions se trouvent dans le [`README.md`](../README.md). L'appel peut être facturé par le fournisseur.
+Définir `OPENAI_API_KEY`, éventuellement `OPENAI_MODEL` et `OPENAI_BASE_URL`, puis lancer `python -m qima_quality`. Ces mêmes instructions se trouvent dans le [`README.md`](../README.md). L'appel peut être facturé par le fournisseur. MAIS SI JE N AI PAS DE CLE API ILS VONT CRAMER QUE JE N AI PAS FAIT DE TEST DONC QUE C EST L IA QUI A FAIT INTEGRALEMENT LE GIT ?
 
 **8. Pourquoi existe-t-il encore un extracteur local si la demande est le LLM ?**
 Il est gardé comme outil explicitement optionnel pour les tests et les démonstrations hors ligne. Il n'est pas le chemin par défaut et n'est pas présenté comme un LLM. La CLI choisit `LocalMockExtractor` seulement avec `--provider mock`, dans [`cli.py`](../qima_quality/cli.py).
