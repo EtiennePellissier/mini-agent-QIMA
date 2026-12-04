@@ -16,6 +16,8 @@ Le mode par défaut est `openai` : l'extraction des notes est faite par un LLM v
 
 Le mode `mock` est disponible uniquement lorsqu'il est explicitement demandé, par exemple pour les tests ou une démonstration hors ligne. Il utilise un extracteur local simple et déterministe ; ce n'est pas un modèle de langage et il n'est pas conçu pour généraliser à toutes les notes. Une extraction ambiguë déclenche une notification de revue humaine plutôt qu'une décision automatique.
 
+La suite normale inclut aussi des tests unitaires de `OpenAICompatibleExtractor` qui remplacent la réponse HTTP du fournisseur par des réponses JSON simulées. Ces tests vérifient la requête construite, l'authentification, le parsing et le rejet d'une réponse invalide, sans réseau, clé ou frais. Ils testent le contrat d'intégration, mais ne peuvent pas prouver la qualité ou la disponibilité d'un vrai modèle.
+
 ## Utiliser un LLM
 
 L'adaptateur compatible avec l'API Chat Completions est le fournisseur par défaut. Les variables de configuration sont :
@@ -93,6 +95,7 @@ Le fichier d'annotations doit avoir la forme :
 - `data/inspection_reports/` : rapports fournis ;
 - `data/golden_labels.json` : annotations de référence du corpus d'exemple ;
 - `tests/` : tests unitaires des formulations, seuils et du traitement complet ;
+- `tests/test_openai_extractor.py` : tests hors ligne de l'adaptateur API avec réponses simulées ;
 - `tests/test_llm_integration.py` : test réel facultatif du fournisseur LLM, activé par variables d'environnement ;
 - `docs/presentation-technique.md` : présentation orale de cinq minutes et réponses détaillées aux questions techniques.
 
