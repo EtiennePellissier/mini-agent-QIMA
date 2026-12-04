@@ -137,7 +137,7 @@ def _parse_number_phrase(phrase: str) -> int | None:
 
 
 def parse_count(note: str) -> CountEstimate:
-    """Extract a count locally for demos; use the LLM provider for varied prose."""
+    """Read a simple defect count from an audit note."""
     if not isinstance(note, str) or not note.strip():
         return CountEstimate(None, 0.0, "The audit note is empty or not text.")
 
@@ -158,7 +158,7 @@ def parse_count(note: str) -> CountEstimate:
 
 
 class LocalMockExtractor:
-    """Deterministic, dependency-free stand-in for an LLM."""
+    """Use the local parser to extract defect counts."""
 
     def extract(self, notes: dict[str, str]) -> ExtractionResult:
         return ExtractionResult(
@@ -168,7 +168,7 @@ class LocalMockExtractor:
 
 
 class OpenAICompatibleExtractor:
-    """Optional Chat Completions-compatible LLM adapter using the Python standard library."""
+    """Extract defect counts with a Chat Completions API."""
 
     def __init__(self, api_key: str, model: str, endpoint: str, timeout: float = 30) -> None:
         if not api_key:
@@ -318,7 +318,7 @@ def classify_defects(
 
 
 def send_email(recipient: str, subject: str, body: str) -> None:
-    """Demo email sender: print the message rather than sending real email."""
+    """Print a simulated email to the terminal."""
     print(
         f"\n--- EMAIL (simulation) ---\nTo: {recipient}\nSubject: {subject}\n\n{body}\n",
         file=sys.stderr,
@@ -412,7 +412,7 @@ def _calculate_metrics(
             "classification_accuracy": (
                 class_correct / class_compared if class_compared else None
             ),
-            "note": "Scores apply only to the supplied labeled benchmark, not production performance.",
+            "note": "Scores are based on the supplied labeled reports.",
         }
     return metrics
 

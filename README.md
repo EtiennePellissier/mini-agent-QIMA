@@ -1,6 +1,6 @@
 # Quality Inspection Pipeline
 
-This project reads inspection reports in JSON format, extracts defect counts from audit notes, checks the counts against quality thresholds, and prints a simulated email alert when needed.
+Reads inspection reports in JSON format, extracts defect counts from audit notes, checks them against quality thresholds, and prints an alert when needed.
 
 ## Run offline
 
@@ -8,7 +8,7 @@ This project reads inspection reports in JSON format, extracts defect counts fro
 python -m qima_quality --provider mock
 ```
 
-The `mock` provider uses a small local parser. It is useful for offline runs, but it does not understand varied wording as well as an LLM.
+The `mock` provider uses a local parser for offline runs. The default provider uses an LLM.
 
 ## Run with an LLM
 
@@ -26,7 +26,7 @@ export OPENAI_MODEL="your-model"
 export OPENAI_BASE_URL="https://your-provider.example/v1/chat/completions"
 ```
 
-Only the two audit notes are sent to the provider. API use may incur charges. Keep your key out of source files and Git. The project does not send real emails; it prints a simulated email to the terminal.
+Only the two audit notes are sent to the provider. API use may incur charges. Keep your key out of source files and Git. Emails are printed to the terminal; none are sent.
 
 ## Tests
 
@@ -36,7 +36,7 @@ Run the offline test suite with:
 python -m unittest discover -s tests -v
 ```
 
-The tests for the API adapter use mocked responses and do not need a key or make network requests. There is also an optional live test using synthetic notes. It may incur charges:
+The API adapter tests use mocked responses and need no key or network access. An optional live test sends synthetic notes and may incur charges:
 
 ```bash
 export OPENAI_API_KEY="your-api-key"
@@ -49,7 +49,5 @@ python -m unittest discover -s tests -p "test_llm_integration.py" -v
 - `qima_quality/pipeline.py` contains extraction, validation, threshold checks, and metrics.
 - `qima_quality/cli.py` handles command-line options and configuration.
 - `data/inspection_reports/` contains the sample reports.
-- `data/golden_labels.json` contains labels for the sample benchmark.
+- `data/golden_labels.json` contains reference counts for the 12 sample reports.
 - `tests/` contains offline tests and the optional live LLM test.
-
-The benchmark covers only the supplied sample reports. Its scores do not predict performance on new reports. Review the extraction results before using them for real quality decisions.

@@ -1,5 +1,5 @@
 {
-  "description": "Human-checked counts for the supplied sample only; not a production benchmark.",
+  "description": "Reference defect counts for the supplied sample reports.",
   "labels": {
     "APAC-PN-021": {
       "major_defects": 11,
