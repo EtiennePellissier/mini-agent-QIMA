@@ -58,10 +58,10 @@ Code : [`_calculate_metrics()` dans pipeline.py](../qima_quality/pipeline.py), [
 Il convertit les deux notes d'audit déjà séparées dans le JSON en comptes majeurs et mineurs, compare leurs taux aux seuils et produit un résultat ou une demande de revue. Il ne remplace pas l'inspection de fabrication. Voir `run_pipeline()` et `classify_defects()` dans [`pipeline.py`](../qima_quality/pipeline.py).
 
 **2. Où la consigne demande-t-elle d'utiliser un LLM ?**
-La consigne du mini-projet demande explicitement une intégration LLM pour extraire les comptes des champs `audit_notes`. L'API OpenAI n'est pas imposée par cette exigence : c'est le fournisseur concret choisi dans le code. Le README documente cette décision et sa configuration. Voir [`OpenAICompatibleExtractor`](../qima_quality/pipeline.py) et la section « Utiliser un LLM » du [`README.md`](../README.md).
+La consigne du mini-projet demande explicitement une intégration LLM pour extraire les comptes des champs `audit_notes`. L'API OpenAI n'est pas imposée par cette exigence : c'est le fournisseur concret choisi dans le code. Le README documente cette décision et sa configuration. Voir [`OpenAICompatibleExtractor`](../qima_quality/pipeline.py) et la section « Utiliser un LLM » du [`README.md`](../README.md). COMMENT EST CE QU ON UTILISE L IA EXACTEMENT ?
 
 **3. Quel fichier s'exécute quand je tape `python -m qima_quality` ?**
-Python exécute [`qima_quality/__main__.py`](../qima_quality/__main__.py), qui importe `main` depuis `cli.py` et l'appelle. `main()` construit le parseur d'arguments, choisit le fournisseur et lance `run_pipeline()`. Voir [`cli.py`](../qima_quality/cli.py).
+Python exécute [`qima_quality/__main__.py`](../qima_quality/__main__.py), qui importe `main` depuis `cli.py` et l'appelle. `main()` construit le parseur d'arguments, choisit le fournisseur et lance `run_pipeline()`. Voir [`cli.py`](../qima_quality/cli.py). 
 
 **4. Pourquoi la sélection est-elle une interface `Extractor` ?**
 `Extractor` est un `Protocol` Python : il définit la méthode `extract(notes)` attendue par le pipeline. `run_pipeline()` dépend de ce comportement plutôt que du nom d'une classe concrète ; le mode LLM et le mock peuvent donc être substitués sans modifier la décision métier. Voir `Extractor`, `LocalMockExtractor`, `OpenAICompatibleExtractor` et `run_pipeline()` dans [`pipeline.py`](../qima_quality/pipeline.py).
