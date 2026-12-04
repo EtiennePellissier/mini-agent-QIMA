@@ -2,11 +2,6 @@
 
 This project reads inspection reports in JSON format, extracts defect counts from audit notes, checks the counts against quality thresholds, and prints a simulated email alert when needed.
 
-## Requirements
-
-- Python 3.10 or later
-- No third-party packages are needed
-
 ## Run offline
 
 ```bash
@@ -32,18 +27,6 @@ export OPENAI_BASE_URL="https://your-provider.example/v1/chat/completions"
 ```
 
 Only the two audit notes are sent to the provider. API use may incur charges. Keep your key out of source files and Git. The project does not send real emails; it prints a simulated email to the terminal.
-
-## Quality rules
-
-The pipeline raises an alert when any defect rate is above its threshold:
-
-| Rate | Threshold |
-| --- | ---: |
-| Major defects | 1% |
-| Minor defects | 3% |
-| All defects combined | 3.5% |
-
-The comparison is strict: a rate equal to a threshold does not raise an alert. If a count is unclear or its confidence is below `0.5`, the report is marked for manual review.
 
 ## Tests
 
