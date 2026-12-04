@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 import time
@@ -246,6 +247,12 @@ def _read_estimate(value: object) -> CountEstimate:
     return CountEstimate(count, float(confidence), explanation)
 
 
+def _exceeds_threshold(percent: float, threshold: float) -> bool:
+    return percent > threshold and not math.isclose(
+        percent, threshold, rel_tol=0.0, abs_tol=1e-12
+    )
+
+
 def classify_defects(
     total_products: int, extraction: ExtractionResult
 ) -> QualityDecision:
@@ -282,15 +289,15 @@ def classify_defects(
     overall_percent = (major + minor) / total_products * 100
 
     reasons = []
-    if major * 100 > total_products:
+    if _exceeds_threshold(major_percent, THRESHOLDS["major_defects"]):
         reasons.append(
             f"Major defects are {major_percent:.3f}% (threshold: >{THRESHOLDS['major_defects']}%)."
         )
-    if minor * 100 > total_products * 3:
+    if _exceeds_threshold(minor_percent, THRESHOLDS["minor_defects"]):
         reasons.append(
             f"Minor defects are {minor_percent:.3f}% (threshold: >{THRESHOLDS['minor_defects']}%)."
         )
-    if (major + minor) * 200 > total_products * 7:
+    if _exceeds_threshold(overall_percent, THRESHOLDS["overall_defects"]):
         reasons.append(
             f"Overall defects are {overall_percent:.3f}% "
             f"(threshold: >{THRESHOLDS['overall_defects']}%)."

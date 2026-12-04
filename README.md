@@ -40,7 +40,7 @@ Une alerte est déclenchée si **au moins une** de ces conditions est vraie :
 - défauts mineurs / produits fabriqués **> 3 %** ;
 - (défauts majeurs + mineurs) / produits fabriqués **> 3,5 %**.
 
-Les comparaisons sont strictes : une valeur exactement égale au seuil ne déclenche pas d'alerte. Si le nombre est manquant ou peu fiable, le rapport est envoyé en revue humaine.
+Les taux sont calculés puis comparés aux seuils en nombres flottants. Les comparaisons sont strictes : une valeur exactement égale au seuil ne déclenche pas d'alerte. Une tolérance numérique minuscule évite qu'un arrondi binaire ne fasse apparaître un dépassement à l'égalité mathématique. Si le nombre est manquant ou peu fiable, le rapport est envoyé en revue humaine.
 
 ## Mesures du pipeline
 

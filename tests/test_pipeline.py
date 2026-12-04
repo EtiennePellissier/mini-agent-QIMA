@@ -64,6 +64,12 @@ class ClassificationTests(unittest.TestCase):
         )
         self.assertEqual(classify_defects(200, exact_boundary).status, "ok")
 
+        minor_exact_boundary = ExtractionResult(
+            CountEstimate(0, 1.0, ""),
+            CountEstimate(6, 1.0, ""),
+        )
+        self.assertEqual(classify_defects(200, minor_exact_boundary).status, "ok")
+
         overall_only = ExtractionResult(
             CountEstimate(8, 1.0, ""),
             CountEstimate(28, 1.0, ""),
