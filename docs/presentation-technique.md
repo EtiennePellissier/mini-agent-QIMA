@@ -67,7 +67,7 @@ Python exécute [`qima_quality/__main__.py`](../qima_quality/__main__.py), qui i
 `Extractor` est un `Protocol` Python : il définit la méthode `extract(notes)` attendue par le pipeline. `run_pipeline()` dépend de ce comportement plutôt que du nom d'une classe concrète ; le mode LLM et le mock peuvent donc être substitués sans modifier la décision métier. Voir `Extractor`, `LocalMockExtractor`, `OpenAICompatibleExtractor` et `run_pipeline()` dans [`pipeline.py`](../qima_quality/pipeline.py).
 
 **5. Quel fournisseur est utilisé par défaut maintenant ?**
-`main()` a `default="openai"` pour `--provider`. Il construit donc `OpenAICompatibleExtractor`. Le mode local n'est utilisé que si l'utilisateur passe explicitement `--provider mock`. Voir [`cli.py`](../qima_quality/cli.py).
+`main()` a `default="openai"` pour `--provider`. Il construit donc `OpenAICompatibleExtractor`. Le mode local n'est utilisé que si l'utilisateur passe explicitement `--provider mock`. Voir [`cli.py`](../qima_quality/cli.py). CA SERT A QUOI DE PASSER EN LOCAL ?
 
 **6. Que se passe-t-il sans clé API ?**
 Le constructeur de `OpenAICompatibleExtractor` lève une `ValueError` si la clé est vide. `main()` l'affiche sur la sortie d'erreur et retourne le code 2. Il n'y a ni appel réseau, ni fallback silencieux vers le mock. Voir `OpenAICompatibleExtractor.__init__()` dans [`pipeline.py`](../qima_quality/pipeline.py) et le `try/except` dans [`cli.py`](../qima_quality/cli.py).
