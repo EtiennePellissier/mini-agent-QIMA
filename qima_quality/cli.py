@@ -32,8 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--provider",
         choices=("mock", "openai"),
-        default="mock",
-        help="mock runs locally; openai makes API calls only when explicitly selected",
+        default="openai",
+        help="openai uses an LLM; mock selects the local demo extractor",
     )
     parser.add_argument(
         "--golden",

@@ -8,24 +8,27 @@ Prérequis : Python 3.10 ou plus récent. Aucune dépendance externe n'est néce
 
 ```bash
 python -m qima_quality
+python -m qima_quality --provider mock
 python -m unittest discover -s tests -v
 ```
 
-Le mode par défaut (`mock`) ne fait aucun appel réseau. Il utilise un extracteur local simple pour rendre la démonstration reproductible. Il reconnaît les formulations courantes et les exemples du corpus, mais ce n'est pas un modèle de langage et il ne remplace pas l'intégration LLM sur du texte inédit. Une note ambiguë déclenche une notification de revue humaine plutôt qu'une décision automatique.
+Le mode par défaut est `openai` : l'extraction des notes est faite par un LLM via l'API configurée. Il faut configurer `OPENAI_API_KEY` avant de lancer le pipeline. Sans clé, le programme s'arrête explicitement avec une erreur plutôt que de basculer silencieusement sur un extracteur différent.
+
+Le mode `mock` est disponible uniquement lorsqu'il est explicitement demandé, par exemple pour les tests ou une démonstration hors ligne. Il utilise un extracteur local simple et déterministe ; ce n'est pas un modèle de langage et il n'est pas conçu pour généraliser à toutes les notes. Une extraction ambiguë déclenche une notification de revue humaine plutôt qu'une décision automatique.
 
 ## Utiliser un LLM
 
-L'adaptateur compatible avec l'API Chat Completions n'est activé que si on le demande explicitement. Les variables de configuration sont :
+L'adaptateur compatible avec l'API Chat Completions est le fournisseur par défaut. Les variables de configuration sont :
 
 ```bash
 export OPENAI_API_KEY="..."
 export OPENAI_MODEL="gpt-4o-mini" # facultatif
 export OPENAI_BASE_URL="https://api.openai.com/v1/chat/completions" # facultatif
 export QIMA_STAKEHOLDER_EMAIL="quality-team@example.com" # facultatif
-python -m qima_quality --provider openai
+python -m qima_quality
 ```
 
-Seuls les deux champs de notes d'audit sont transmis au fournisseur. Choisir `--provider openai` entraîne un appel réseau et peut occasionner des frais selon le fournisseur. Les clés API ne doivent pas être inscrites dans le code ou commitées.
+Seuls les deux champs de notes d'audit sont transmis au fournisseur. Le lancement par défaut entraîne des appels réseau et peut occasionner des frais selon le fournisseur. Les clés API ne doivent pas être inscrites dans le code ou commitées. Pour utiliser l'extracteur local hors ligne, choisir explicitement `--provider mock`.
 
 Le destinataire est un placeholder configurable, et `send_email()` imprime le courriel simulé dans la sortie d'erreur : aucun courriel réel n'est envoyé.
 
@@ -83,4 +86,4 @@ Le fichier d'annotations doit avoir la forme :
 4. **Action** : une alerte est simulée si un seuil est dépassé ; une revue humaine est simulée si le rapport ou son extraction n'est pas exploitable.
 5. **Évaluation** : les métriques jugent le comportement du pipeline (exhaustivité, confiance, latence, concordance avec des annotations), et non la qualité de fabrication.
 
-Sur les données fournies, le mode local extrait les 24 comptes annotés et déclenche une alerte pour `NA-CHI-021`, où 1 300 défauts mineurs sont rapportés sur 6 100 produits.
+Sur les données fournies, le mode local extrait les 24 comptes annotés et déclenche une alerte pour `NA-CHI-021`, où 1 300 défauts mineurs sont rapportés sur 6 100 produits. Ce résultat valide le mode de démonstration local ; les résultats LLM dépendent du fournisseur et doivent être évalués avec les annotations avant usage.

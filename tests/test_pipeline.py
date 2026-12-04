@@ -14,6 +14,27 @@ from qima_quality.pipeline import (
 )
 
 
+class CliTests(unittest.TestCase):
+    def test_default_provider_is_the_llm(self):
+        from qima_quality import cli
+
+        fake_result = {"reports": [], "errors": [], "metrics": {}}
+        with (
+            patch.dict("os.environ", {"OPENAI_API_KEY": "test-key"}),
+            patch.object(cli, "OpenAICompatibleExtractor") as extractor_class,
+            patch.object(cli, "run_pipeline", return_value=fake_result) as run_pipeline,
+            patch("sys.stdout"),
+        ):
+            self.assertEqual(cli.main([]), 0)
+
+        extractor_class.assert_called_once()
+        self.assertEqual(
+            extractor_class.call_args.kwargs["api_key"],
+            "test-key",
+        )
+        self.assertIs(run_pipeline.call_args.args[1], extractor_class.return_value)
+
+
 class ParseCountTests(unittest.TestCase):
     def test_numeric_and_written_quantities(self):
         examples = {
