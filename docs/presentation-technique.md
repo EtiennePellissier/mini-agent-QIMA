@@ -168,7 +168,7 @@ Ils sont construits comme dictionnaire dans `run_pipeline()` et imprimés en JSO
 ### Métriques, annotations et tests
 
 **36. Que mesure la complétude d'extraction ?**
-Le nombre d'estimations avec un `count` non nul divisé par deux champs attendus par fichier découvert. Un compte peut être présent mais incorrect : cette métrique ne mesure donc pas l'exactitude. Voir `_calculate_metrics()` dans [`pipeline.py`](../qima_quality/pipeline.py).
+Le nombre d'estimations avec un `count` non nul divisé par deux champs attendus par fichier découvert. Un compte peut être présent mais incorrect : cette métrique ne mesure donc pas l'exactitude. Voir `_calculate_metrics()` dans [`pipeline.py`](../qima_quality/pipeline.py).  EXPLIQUE MOI BCP MIEUX CE QU EST LA COMPLETUDE D EXTRACTION, JE NE COMPRENDS PAS CA
 
 **37. Que mesure l'exactitude d'extraction ?**
 Quand des annotations existent, le code compare chaque compte obtenu à la valeur de `golden_labels.json` et calcule la proportion d'égalité exacte. Elle ne s'applique qu'aux rapports et champs annotés effectivement trouvés. Voir `_calculate_metrics()` dans [`pipeline.py`](../qima_quality/pipeline.py) et les références dans [`golden_labels.json`](../data/golden_labels.json).
