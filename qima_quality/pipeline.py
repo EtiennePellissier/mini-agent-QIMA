@@ -17,6 +17,7 @@ THRESHOLDS = {
     "minor_defects": 3.0,
     "overall_defects": 3.5,
 }
+MIN_EXTRACTION_CONFIDENCE = 0.5
 NOTE_FIELDS = ("major_defects_comments", "minor_defects_comments")
 COUNT_FIELDS = ("major_defects", "minor_defects")
 
@@ -266,7 +267,7 @@ def classify_defects(
     uncertain = [
         name
         for name, estimate in estimates.items()
-        if estimate.count is None or estimate.confidence < 0.5
+        if estimate.count is None or estimate.confidence < MIN_EXTRACTION_CONFIDENCE
     ]
     if uncertain:
         fields = ", ".join(uncertain)

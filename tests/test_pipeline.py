@@ -86,6 +86,13 @@ class ClassificationTests(unittest.TestCase):
         )
         self.assertEqual(classify_defects(100, result).status, "manual_review")
 
+    def test_confidence_equal_to_cutoff_is_accepted(self):
+        result = ExtractionResult(
+            CountEstimate(0, 0.5, "at the configured cutoff"),
+            CountEstimate(2, 0.9, ""),
+        )
+        self.assertEqual(classify_defects(100, result).status, "ok")
+
 
 class SamplePipelineTests(unittest.TestCase):
     def test_all_sample_reports_are_extracted_and_benchmarked(self):

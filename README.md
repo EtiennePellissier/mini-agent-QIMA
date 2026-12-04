@@ -40,7 +40,11 @@ Une alerte est déclenchée si **au moins une** de ces conditions est vraie :
 - défauts mineurs / produits fabriqués **> 3 %** ;
 - (défauts majeurs + mineurs) / produits fabriqués **> 3,5 %**.
 
-Les taux sont calculés puis comparés aux seuils en nombres flottants. Les comparaisons sont strictes : une valeur exactement égale au seuil ne déclenche pas d'alerte. Une tolérance numérique minuscule évite qu'un arrondi binaire ne fasse apparaître un dépassement à l'égalité mathématique. Si le nombre est manquant ou peu fiable, le rapport est envoyé en revue humaine.
+Les taux sont calculés puis comparés aux seuils en nombres flottants. Les comparaisons sont strictes : une valeur exactement égale au seuil ne déclenche pas d'alerte. Une tolérance numérique minuscule évite qu'un arrondi binaire ne fasse apparaître un dépassement à l'égalité mathématique. Si le nombre est manquant ou si sa confiance est inférieure à `MIN_EXTRACTION_CONFIDENCE` (0,5), le rapport est envoyé en revue humaine. Le seuil 0,5 est un choix de démonstration, pas un seuil validé ou calibré sur des données métier ; la valeur exacte 0,5 est acceptée.
+
+Exemple avec 10 000 produits : 100 défauts majeurs correspondent exactement à 1 % et ne déclenchent pas seuls une alerte majeure ; 101 dépassent le seuil. De même, 300 défauts mineurs correspondent à 3 % et 301 le dépassent ; 350 défauts au total correspondent à 3,5 % et 351 le dépassent. Les trois règles sont indépendantes : les défauts majeurs et mineurs doivent être examinés séparément et ensemble.
+
+Le code ne déduit pas la gravité d'un défaut à partir du texte : il utilise le champ d'audit majeur ou mineur dans lequel la note se trouve. Les exemples du corpus suggèrent que des problèmes fonctionnels ou électriques sont souvent consignés dans les notes majeures et que des défauts cosmétiques figurent dans les notes mineures, mais cette catégorisation doit être confirmée par la définition métier QIMA.
 
 ## Mesures du pipeline
 
@@ -76,7 +80,8 @@ Le fichier d'annotations doit avoir la forme :
 - `qima_quality/cli.py` : options de lancement et configuration ;
 - `data/inspection_reports/` : rapports fournis ;
 - `data/golden_labels.json` : annotations de référence du corpus d'exemple ;
-- `tests/` : tests unitaires des formulations, seuils et du traitement complet.
+- `tests/` : tests unitaires des formulations, seuils et du traitement complet ;
+- `docs/presentation-technique.md` : présentation orale de cinq minutes et réponses détaillées aux questions techniques.
 
 ## Explication pour la présentation
 
